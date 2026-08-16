@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101820">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Set Up Your Profile · OJT Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/profile-setup.css">
+</head>
+<body>
+
+<div class="screen">
+  <p class="eyebrow">Before you start</p>
+  <h1>Set up your profile</h1>
+  <p class="lede">A few details so your dashboard and daily reports are ready to go. Stored on this device only — nothing is sent anywhere.</p>
+
+  <div class="card">
+    <form id="setupForm" novalidate>
+
+      <section class="group">
+        <h2>About you</h2>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Internship details</h2>
+        <div class="field">
+          <label for="department">Department you're assigned to</label>
+          <input type="text" id="department" name="department" placeholder="e.g. Information Technology" required>
+        </div>
+        <div class="field">
+          <label for="coordinator">Your OJT coordinator</label>
+          <input type="text" id="coordinator" name="coordinator" required>
+        </div>
+        <div class="field">
+          <label for="requiredHours">Hours required to complete</label>
+          <input type="tel" inputmode="numeric" pattern="[0-9]*" id="requiredHours" name="requiredHours" placeholder="e.g. 486" required>
+          <p class="hint">This sets the target on your progress ring.</p>
+        </div>
+      </section>
+
+      <button type="submit" class="btn-primary" id="submitBtn">Save &amp; continue</button>
+      <p class="status-note" id="statusNote">&nbsp;</p>
+    </form>
+  </div>
+</div>
+
+<script src="./js/profile-setup.js"></script>
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>
